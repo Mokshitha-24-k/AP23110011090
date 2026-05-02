@@ -1,0 +1,45 @@
+.navbar {
+    background-color: #F0BBEB !important; /* your color */
+  }
+  
+  .toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+ 
+  .logo {
+    color: black;
+    font-weight: 2000;
+  }
+  
+ 
+  .search {
+    background: white;
+    border-radius: 8px;
+    width: 300px;
+  }
+  
+  
+  .right-section {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  
+
+  .important-btn {
+    border-color: black !important;
+    color: black !important;
+  }
+  
+  
+  .add-icon {
+    color: white !important; 
+  }
+  .left-section {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }

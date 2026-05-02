@@ -1,0 +1,33 @@
+.card {
+    margin-bottom: 12px;
+    border-radius: 10px !important;
+    transition: 0.2s;
+  }
+  
+  .card:hover {
+    transform: translateY(-2px);
+  }
+  
+  .card-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  .delete-icon {
+    color: red;
+  }
+
+  .left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  
+  .star {
+    color: gold;
+  }
+  
+  .star-outline {
+    color: gray;
+  }
