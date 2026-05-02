@@ -17,7 +17,7 @@ app.post("/register", async (req, res) => {
       body: JSON.stringify(req.body)
     });
 
-    const text = await response.text(); // safer than .json()
+    const text = await response.text();
 
     try {
       const data = JSON.parse(text);
@@ -87,6 +87,37 @@ app.post("/logs", async (req, res) => {
     res.status(500).json({ error: "Logging failed" });
   }
 });
+
+
+app.get("/notifications", async (req, res) => {
+  try {
+    const response = await fetch(
+      "http://20.207.122.201/evaluation-service/notifications",
+      {
+        method: "GET",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": req.headers.authorization
+        }
+      }
+    );
+
+    const text = await response.text();
+
+    try {
+      const data = JSON.parse(text);
+      res.json(data);
+    } catch {
+      console.error("Notifications API returned non-JSON:", text);
+      res.status(500).json({ error: "Invalid response from notifications API" });
+    }
+
+  } catch (err) {
+    console.error("Notifications error:", err);
+    res.status(500).json({ error: "Fetching notifications failed" });
+  }
+});
+
 
 app.listen(5000, () => {
   console.log("Proxy server running on http://localhost:5000");

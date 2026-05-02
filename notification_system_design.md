@@ -1,72 +1,29 @@
 # Notification System Design
 
-## 1. Overview
+## Approach
 
-This system allows users to create, view, and delete notifications. It also integrates a logging middleware to track important actions such as adding or deleting notifications.
+The system fetches notifications from the API and processes them on the frontend. Each notification is assigned a priority based on its type (Placement > Result > Event) and sorted along with recency (latest first). The top 10 notifications are displayed to ensure users see the most relevant updates.
 
----
+## Filtering & UI
 
-## 2. Components
+The UI allows users to:
 
-### Frontend (React)
+* Search notifications
+* Filter by type (Event, Result, Placement)
+* Mark/unmark notifications as important
+* View important notifications separately
 
-* Input field to enter notification message
-* Button to add notification
-* List to display notifications
-* Delete button for each notification
+A clean and responsive interface is built using Material UI, focusing on usability and clarity.
 
-### Logging Middleware
+## Handling Updates
 
-* Function: `Log(stack, level, package, message)`
-* Sends logs to external API (or logs locally if API fails)
+Notifications are dynamically fetched and processed. For scalability, a heap-based approach (size 10) can be used instead of full sorting to maintain top notifications efficiently.
 
----
+## Efficiency
 
-## 3. Data Flow
+* Sorting: O(n log n)
+* Optimized (heap): O(n log k), k = 10
 
-1. User enters a message
-2. Clicks "Add"
-3. Notification is stored in state
-4. UI updates and displays notification
-5. Logging middleware logs the event
+## Conclusion
 
----
-
-## 4. Architecture
-
-User → React UI → State Management → Logging Middleware → API (if available)
-
----
-
-## 5. Logging Strategy
-
-* Logs are generated for:
-
-  * App initialization
-  * Adding notification
-  * Deleting notification
-
-Example:
-
-```
-Log("frontend", "info", "component", "Notification added")
-```
-
----
-
-## 6. Error Handling
-
-* API failures are handled gracefully
-* Logging continues even if API is unavailable
-* Console logs are used as fallback
-
----
-
-## 7. Conclusion
-
-This system demonstrates:
-
-* Clean component structure
-* State management using React hooks
-* Logging middleware integration
-* Basic system design understanding
+The system ensures efficient retrieval, prioritization, and display of notifications while maintaining a user-friendly interface.

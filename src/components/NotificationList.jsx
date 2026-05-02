@@ -8,13 +8,10 @@ function NotificationList({ notifications, onDelete, onToggleImportant }) {
   return (
     <>
       {notifications.map((n) => (
-        <Card key={n.id} className={`card ${n.important ? "important" : ""}`}>
+        <Card key={n.id} className="card">
           <CardContent className="card-content">
 
-         
             <div className="left">
-
-             
               <IconButton onClick={() => onToggleImportant(n.id)}>
                 {n.important ? (
                   <StarIcon className="star" />
@@ -23,10 +20,9 @@ function NotificationList({ notifications, onDelete, onToggleImportant }) {
                 )}
               </IconButton>
 
-              <Typography>{n.text}</Typography>
+              <Typography>{n.Message || n.text}</Typography>
             </div>
 
-           
             <IconButton onClick={() => onDelete(n.id)}>
               <DeleteIcon className="delete-icon" />
             </IconButton>

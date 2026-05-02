@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { registerUser, getAuthToken } from "./services/api";
+import { registerUser, getAuthToken, getNotifications } from "./services/api";
 import { setToken, Log } from "./logging_middleware/logger";
 
 import Navbar from "./components/Navbar";
@@ -29,19 +29,26 @@ function App() {
   const [search, setSearch] = useState("");
   const [open, setOpen] = useState(false);
   const [message, setMessage] = useState("");
-
   const [isImportant, setIsImportant] = useState(false);
   const [showImportantOnly, setShowImportantOnly] = useState(false);
-
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [typeFilter, setTypeFilter] = useState("all");
 
   useEffect(() => {
     init();
   }, []);
 
+  const getPriorityValue = (type) => {
+    if (type === "Placement") return 3;
+    if (type === "Result") return 2;
+    if (type === "Event") return 1;
+    return 0;
+  };
+
   const init = async () => {
     try {
       let regData;
+
       try {
         regData = await registerUser({
           email: "mokshitha_kamatham@srmap.edu.in",
@@ -64,7 +71,29 @@ function App() {
         });
 
         setToken(authData.access_token);
-        await Log("frontend", "info", "component", "App initialized");
+
+        const notifData = await getNotifications(authData.access_token);
+
+        const sorted = notifData.notifications.sort((a, b) => {
+          const priorityDiff =
+            getPriorityValue(b.Type) - getPriorityValue(a.Type);
+
+          if (priorityDiff !== 0) return priorityDiff;
+
+          return new Date(b.Timestamp) - new Date(a.Timestamp);
+        });
+
+        setNotifications(
+          sorted.slice(0, 10).map((n) => ({
+            id: n.ID,
+            Message: n.Message,
+            Type: n.Type,
+            Timestamp: n.Timestamp,
+            important: false
+          }))
+        );
+
+        await Log("frontend", "info", "api", "Notifications fetched");
       }
     } catch {}
   };
@@ -88,7 +117,9 @@ function App() {
 
     const newNotification = {
       id: Date.now(),
-      text: message,
+      Message: message,
+      Type: "Event",
+      Timestamp: new Date().toISOString(),
       important: isImportant
     };
 
@@ -107,16 +138,19 @@ function App() {
   };
 
   const filtered = notifications.filter((n) => {
-    const matchesSearch = n.text.toLowerCase().includes(search.toLowerCase());
+    const text = n.Message || n.text || "";
+    const matchesSearch = text.toLowerCase().includes(search.toLowerCase());
+
+    const matchesType =
+      typeFilter === "all" || n.Type === typeFilter;
 
     if (showImportantOnly) {
-      return matchesSearch && n.important;
+      return matchesSearch && matchesType && n.important;
     }
 
-    return matchesSearch;
+    return matchesSearch && matchesType;
   });
 
-  
   const totalCount = notifications.length;
   const importantCount = notifications.filter(n => n.important).length;
 
@@ -129,7 +163,6 @@ function App() {
         toggleDrawer={toggleDrawer}
       />
 
-      
       <Drawer open={drawerOpen} onClose={toggleDrawer}>
         <div className="drawer">
           <List>
@@ -138,12 +171,46 @@ function App() {
               button
               className="drawer-item"
               onClick={() => {
+                setTypeFilter("all");
                 setShowImportantOnly(false);
                 toggleDrawer();
               }}
             >
-              <span>All Notifications</span>
+              <span>All</span>
               <span className="count-badge">{totalCount}</span>
+            </ListItem>
+
+            <ListItem
+              button
+              className="drawer-item"
+              onClick={() => {
+                setTypeFilter("Placement");
+                toggleDrawer();
+              }}
+            >
+              <span>Placement</span>
+            </ListItem>
+
+            <ListItem
+              button
+              className="drawer-item"
+              onClick={() => {
+                setTypeFilter("Result");
+                toggleDrawer();
+              }}
+            >
+              <span>Result</span>
+            </ListItem>
+
+            <ListItem
+              button
+              className="drawer-item"
+              onClick={() => {
+                setTypeFilter("Event");
+                toggleDrawer();
+              }}
+            >
+              <span>Event</span>
             </ListItem>
 
             <ListItem
