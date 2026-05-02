@@ -8,7 +8,7 @@ function Navbar({ search, setSearch, onAddClick, toggleDrawer }) {
     <AppBar position="static" className="navbar">
       <Toolbar className="toolbar">
 
-        {/* LEFT: Menu + Logo */}
+        
         <div className="left-section">
           <IconButton onClick={toggleDrawer}>
             <MenuIcon />
@@ -17,7 +17,7 @@ function Navbar({ search, setSearch, onAddClick, toggleDrawer }) {
           <Typography className="logo">Notification App</Typography>
         </div>
 
-        {/* CENTER: Search */}
+        
         <TextField
           size="small"
           placeholder="Search..."
@@ -26,7 +26,7 @@ function Navbar({ search, setSearch, onAddClick, toggleDrawer }) {
           className="search"
         />
 
-        {/* RIGHT: Add Button */}
+       
         <IconButton onClick={onAddClick} className="add-icon">
           <AddIcon />
         </IconButton>

@@ -11,10 +11,10 @@ function NotificationList({ notifications, onDelete, onToggleImportant }) {
         <Card key={n.id} className={`card ${n.important ? "important" : ""}`}>
           <CardContent className="card-content">
 
-            {/* LEFT SIDE */}
+         
             <div className="left">
 
-              {/* ⭐ STAR TOGGLE */}
+             
               <IconButton onClick={() => onToggleImportant(n.id)}>
                 {n.important ? (
                   <StarIcon className="star" />
@@ -26,7 +26,7 @@ function NotificationList({ notifications, onDelete, onToggleImportant }) {
               <Typography>{n.text}</Typography>
             </div>
 
-            {/* DELETE */}
+           
             <IconButton onClick={() => onDelete(n.id)}>
               <DeleteIcon className="delete-icon" />
             </IconButton>

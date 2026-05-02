@@ -116,7 +116,7 @@ function App() {
     return matchesSearch;
   });
 
-  // ⭐ COUNTS
+  
   const totalCount = notifications.length;
   const importantCount = notifications.filter(n => n.important).length;
 
@@ -129,7 +129,7 @@ function App() {
         toggleDrawer={toggleDrawer}
       />
 
-      {/* 🔥 DRAWER WITH COUNTS */}
+      
       <Drawer open={drawerOpen} onClose={toggleDrawer}>
         <div className="drawer">
           <List>
